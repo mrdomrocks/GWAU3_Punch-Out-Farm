@@ -48,12 +48,9 @@ Func GUI_LoadCharacterList()
         
     Local $l_as_Sections = IniReadSectionNames($GC_S_CHARACTERS_INI_PATH)
     If @error Or Not IsArray($l_as_Sections) Then
-        GUICtrlSetData($CharacterChoiceCombo, "No character selected", "No character selected")
         Security_CloseMutex($l_h_IniMutex)
         Return 0
     EndIf
-
-    Local $l_as_ValidCharacters[UBound($l_as_Sections)], $l_i_Count_ValidCharacters = 0
 
     For $i = 1 To $l_as_Sections[0]
         Local $l_s_Character = $l_as_Sections[$i]
@@ -62,12 +59,9 @@ Func GUI_LoadCharacterList()
         Local $l_s_FilePath = IniRead($GC_S_CHARACTERS_INI_PATH, $l_s_Character, "FilePath", "")
 
         ; Auto-encrypt password if needed
-        If StringLeft($l_s_Pwd, $GC_S_SEC_TAG_LE) <> $GC_S_SEC_TAG And $l_s_Pwd <> "" Then 
+        If StringLeft($l_s_Pwd, $GC_S_SEC_TAG_LE) <> $GC_S_SEC_TAG And $l_s_Pwd <> "" Then
             IniWrite($GC_S_CHARACTERS_INI_PATH, $l_s_Character, "Pwd", Security_EncryptString($l_s_Pwd))
         EndIf
-
-        $l_as_ValidCharacters[$l_i_Count_ValidCharacters] = $l_s_Character
-        $l_i_Count_ValidCharacters += 1
 
         Local $l_i_Row = _GUICtrlListView_AddItem($g_h_CtrlHnd_AccountList, $l_s_Email)
         _GUICtrlListView_SetItemText($g_h_CtrlHnd_AccountList, $l_i_Row, $l_s_Character, 1)
@@ -76,29 +70,6 @@ Func GUI_LoadCharacterList()
 
     Security_CloseMutex($l_h_IniMutex)
 
-    ReDim $l_as_ValidCharacters[$l_i_Count_ValidCharacters]
-    _ArraySort($l_as_ValidCharacters)
-
-    ; Update Combo Box (Merge with logged in chars or replace?)
-    ; For now, let's append registered characters to the combo, but mark them?
-    ; Or just replace the list with registered characters if the user wants to use the launcher.
-    ; The original code used Scanner_GetLoggedCharNames().
-    ; Let's combine them.
-    
-    Local $l_s_RegisteredChars = _ArrayToString($l_as_ValidCharacters, $GC_S_DATA_SEPARATOR)
-    
-    ; We need a way to distinguish between "Running Client" and "Registered Account" in the combo.
-    ; Usually Launcher bots just list the registered accounts.
-    ; Let's just list the registered accounts in the combo for now, as that's what the user asked for.
-    ; But we should probably preserve the ability to attach to running clients.
-    
-    ; Let's prepend "Launcher: " to registered chars? No, that's ugly.
-    ; Let's just list them.
-    
-    Local $l_s_ComboData = "No character selected"
-    If $l_s_RegisteredChars <> "" Then $l_s_ComboData &= $GC_S_DATA_SEPARATOR & $l_s_RegisteredChars
-    GUICtrlSetData($CharacterChoiceCombo, $l_s_ComboData, "No character selected")
-    
     ; Auto Size Columns
     For $i = 0 To 2
         _GUICtrlListView_SetColumnWidth($g_h_CtrlHnd_AccountList, $i, -2) ; -2 = Autosize to header

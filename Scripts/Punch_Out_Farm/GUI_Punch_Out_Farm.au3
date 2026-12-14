@@ -18,9 +18,9 @@
 #include <GuiTab.au3>
 #include <ListViewConstants.au3>
 
-Global $Start, $RunInfosGroup, $RunsLabel, $TimeLabel, $Ales, $Form1, $gIdentifyCheckbox, $gSellCheckbox, $gHardModeCheckbox, $gRenderingCheckbox, $ConsoleEdit
+Global $Start, $RunInfosGroup, $RunsLabel, $TimeLabel, $Ales, $Form1, $gIdentifyCheckbox, $gSellCheckbox, $gHardModeCheckbox, $gRenderingCheckbox, $gSurvivorCheckbox, $gUseScrollCheckbox, $ConsoleEdit
 Global $SuccessLabel, $FailuresLabel
-Global $CharacterChoiceCombo
+Global $CharacterChoiceCombo, $gRefreshButton
 Global $BotRunning = False
 Global $RunCount = 0
 Global $AleCount = 0
@@ -42,7 +42,9 @@ GUICtrlSetFont(-1, 8, 400, 0, "Arial")
 GUICtrlSetColor(-1, 0x000000)
 $Start = GUICtrlCreateButton("Start", 171, 232, 90, 25)
 GUICtrlSetFont(-1, 8, 400, 0, "Arial")
-$CharacterChoiceCombo = GUICtrlCreateCombo("", 171, 202, 200, 25)
+$CharacterChoiceCombo = GUICtrlCreateCombo("", 171, 202, 185, 25, BitOR($CBS_DROPDOWNLIST, $CBS_AUTOHSCROLL))
+GUICtrlSetFont(-1, 8, 400, 0, "Arial")
+$gRefreshButton = GUICtrlCreateButton("Refresh", 361, 202, 90, 25)
 GUICtrlSetFont(-1, 8, 400, 0, "Arial")
 $gIdentifyCheckbox = GUICtrlCreateCheckbox("Auto Identify", 45, 52, 120, 20)
 GUICtrlSetFont(-1, 8, 400, 0, "Arial")
@@ -51,6 +53,10 @@ GUICtrlSetFont(-1, 8, 400, 0, "Arial")
 $gHardModeCheckbox = GUICtrlCreateCheckbox("Hard Mode", 45, 113, 120, 20)
 GUICtrlSetFont(-1, 8, 400, 0, "Arial")
 $gRenderingCheckbox = GUICtrlCreateCheckbox("Disable Rendering", 45, 142, 120, 20)
+GUICtrlSetFont(-1, 8, 400, 0, "Arial")
+$gSurvivorCheckbox = GUICtrlCreateCheckbox("Survivor Title", 45, 171, 120, 20)
+GUICtrlSetFont(-1, 8, 400, 0, "Arial")
+$gUseScrollCheckbox = GUICtrlCreateCheckbox("Use Scroll", 45, 200, 120, 20)
 GUICtrlSetFont(-1, 8, 400, 0, "Arial")
 GUICtrlCreateTabItem("Statistics")
 $TimeLabel = GUICtrlCreateLabel("Time: 00:00:00", 45, 87, 200, 20)
